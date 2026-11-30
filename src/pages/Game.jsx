@@ -46,6 +46,8 @@ const Game = () => {
     type: 'info'
   });
 
+  const user = JSON.parse(localStorage.getItem('user') || '{}')
+
   const showModal = (title, message, buttonText, onAction, type = 'info') => {
     setModalConfig({ isOpen: true, title, message, buttonText, onAction, type });
   };
@@ -198,7 +200,13 @@ const Game = () => {
 
   const submitScoreToDatabase = async (finalScore, wordsSolved, isWin, timeTaken) => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.isGuest) {
+      console.log("Guest player: Score not saved to database.");
+      return;
+    }
+
     try {
       await fetch('http://localhost:5000/api/score', {
         method: 'POST',
@@ -206,16 +214,12 @@ const Game = () => {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({
-          score: finalScore,
-          wordsSolved: wordsSolved,
-          isWin: isWin,
-          timeTaken: timeTaken
-        })
+        body: JSON.stringify({ score: finalScore, wordsSolved, isWin, timeTaken })
       });
-    } catch (error) { console.error("Failed to save score:", error); }
+    } catch (error) {
+      console.error("Failed to save score:", error);
+    }
   };
-
   const handleWin = async () => {   
     const newWordsSolved = wordsSolvedThisGame + 1;
     setWordsSolvedThisGame(newWordsSolved);
@@ -287,6 +291,12 @@ const Game = () => {
   return (
     <div className="min-h-screen w-full flex items-center justify-center relative font-sans bg-contain bg-center bg-no-repeat bg-[#0f172a]" style={{ backgroundImage: `url(${bgImage})` }}>
       <div className="relative z-10 w-full max-w-[500px] bg-[#0b1b36] rounded-3xl p-6 shadow-2xl flex flex-col gap-5 border border-white/10 ml-120">
+        
+        {user.isGuest && (
+          <div className="bg-yellow-500/20 border border-yellow-500/50 text-yellow-400 text-xs py-2 px-4 rounded-lg text-center font-medium flex justify-center items-center gap-2">
+            <span>⚠️</span> Playing as Guest. Your score will not be saved to the leaderboard.
+          </div>
+        )}
 
         <div className="flex justify-between items-center text-sm font-semibold">
           <div className="text-gray-300">Round {round + 1}/{maxRounds}</div>
