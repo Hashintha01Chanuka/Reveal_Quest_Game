@@ -1,3 +1,4 @@
+// Reference: Banana API by Marc Conrad (https://marcconrad.com/uob/banana/doc.php)
 export const fetchPuzzle = async () => {
   try {
     const response = await fetch(

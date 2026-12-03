@@ -1,3 +1,4 @@
+// Reference: Howler.js Audio Library (https://howlerjs.com/)
 import { Howl } from "howler"
 
 export const sounds = {

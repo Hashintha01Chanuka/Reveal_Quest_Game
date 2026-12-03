@@ -1,3 +1,8 @@
+/**
+ * The initial boilerplate in this file were generated
+ * with the assistance of Large Language Models (Deepseek and Claude).
+ * See the README.md for full references.
+ */
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import bgImage from "../assets/b.jpeg";

@@ -1,3 +1,8 @@
+/**
+ * The initial boilerplate in this file were generated
+ * with the assistance of Large Language Models (Deepseek and Claude).
+ * See the README.md for full references.
+ */
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const db = require("../config/db")

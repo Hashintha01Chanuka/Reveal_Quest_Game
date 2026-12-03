@@ -1,3 +1,4 @@
+// Reference: Free Dictionary API (https://dictionaryapi.dev/)
 export const fetchWordDefinition = async (word) => {
   try {
     const response = await fetch(
